@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Yacid mi noviecito 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        font-family:'Poppins', sans-serif;
+        /* Degradado de fondo con colores más dulces */
+        background: linear-gradient(135deg, #ffd6f6, #b8c6ff);
+        text-align:center;
+        color:#3a3a3a;
+    }
+
+    h2{
+        font-weight:700;
+        font-size:28px;
+        margin-bottom:10px;
+        color: #8c0050; /* Color más oscuro para el título */
+    }
+
+    p{
+        font-size:17px;
+        opacity:0.9;
+    }
+
+    .container{
+        padding: 20px;
+    }
+
+    /* LOGIN */
+    #login{
+        margin-top:80px;
+        animation: fadeIn 1.2s ease;
+    }
+
+    input{
+        padding:12px 18px;
+        border-radius:15px;
+        border:none;
+        font-size:18px;
+        margin-top:10px;
+        width:70%;
+        max-width:250px;
+        text-align:center;
+        outline:none;
+        box-shadow:0 3px 8px rgba(0,0,0,0.15);
+    }
+
+    button{
+        padding:12px 25px;
+        margin-top:15px;
+        border:none;
+        background:#ff88c6;
+        color:white;
+        font-size:18px;
+        border-radius:20px;
+        cursor:pointer;
+        transition:0.3s;
+        box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    }
+    button:hover{
+        transform:scale(1.05);
+    }
+
+    /* GALERÍA */
+    .gallery{
+        display:none;
+        animation: fadeIn 1s ease;
+    }
+    
+    /* Estilos para la grilla de fotos */
+    .photo-grid {
+        display: flex; 
+        flex-wrap: wrap; 
+        justify-content: center; 
+        gap: 15px; /* Espacio entre las fotos */
+        padding: 10px;
+        margin-top: 20px;
+    }
+
+    .photo-item {
+        width: 45vw; /* Ocupa casi la mitad del ancho de la pantalla */
+        max-width: 180px; /* Tamaño máximo para que no sea muy grande en escritorio */
+        position: relative;
+    }
+
+    img{
+        width: 100%; /* La imagen ocupa todo su contenedor photo-item */
+        height: auto;
+        /* Bordes redondeados para las fotos */
+        border-radius: 15px; 
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        margin: 0; 
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    img:hover{
+        transform: scale(1.05); /* Incrementamos un poco más al hacer hover */
+    }
+    
+    /* Para dispositivos más grandes */
+    @media (min-width: 768px) {
+        .photo-item {
+            max-width: 250px;
+        }
+    }
+
+
+    /* MENSAJE DE FOTO AL CLIC */
+    #message-box{
+        background:white;
+        border-radius:20px;
+        padding:20px;
+        margin:20px;
+        display:none;
+        box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        animation: fadeIn 0.7s ease;
+        font-size:18px;
+    }
+    
+    /* ESTILOS DE LA CARTA SECRETA */
+    .letter-box {
+        background: #ffffff; /* Fondo blanco para simular papel */
+        border-radius: 15px;
+        padding: 30px;
+        margin: 30px auto;
+        max-width: 450px;
+        text-align: left; /* Alineación del texto de la carta */
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        border: 3px solid #ff88c6; /* Borde rosa suave */
+        
+        /* Inicialmente oculta y con un efecto visual bonito */
+        display: none;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.5s ease-in-out;
+        animation: none !important; /* Desactiva animaciones previas */
+    }
+
+    .letter-box.show {
+        display: block;
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .letter-box h3 {
+        text-align: center;
+        color: #ff88c6;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .letter-box p {
+        line-height: 1.6;
+        margin-bottom: 15px;
+    }
+
+    .close-btn {
+        background: #b8c6ff; /* Color de botón diferente */
+        display: block;
+        margin: 20px auto 0;
+    }
+
+    /* ANIMACIONES */
+    @keyframes fadeIn{
+        from{ opacity:0; transform:translateY(20px);}
+        to{ opacity:1; transform:translateY(0);}
+    }
+</style>
+</head>
+<body>
+
+<div id="login" class="container">
+    <h2>✨ Nuestra fecha especial ✨</h2>
+    <p>Ingresa la fecha para entrar, mi amor 💕</p>
+    <input id="date" placeholder="07-07">
+    <br>
+    <button onclick="checkDate()">Entrar</button>
+</div>
+
+<div id="gallery" class="container gallery">
+    <h2>Para Yacid, con todo mi amor 💗</h2>
+    <p>Cada recuerdo contigo es un pedacito de eternidad.</p>
+
+    <div class="photo-grid">
+        <div class="photo-item">
+            <img src="img/foto1.jpeg" onclick="showMessage('Este día queda guardado en mi corazón')">
+        </div>
+        <div class="photo-item">
+            <img src="img/foto2.jpeg" onclick="showMessage('Gracias por hacer mi mundo más bonito mi amor')">
+        </div>
+        <div class="photo-item">
+            <img src="img/foto3.jpeg" onclick="showMessage('A tu lado, todo tiene más sentido')">
+        </div>
+        <div class="photo-item">
+            <img src="img/foto4.jpeg" onclick="showMessage('Gracias por existir de una manera tan bonita')">
+        </div>
+        <div class="photo-item">
+            <img src="img/foto5.jpeg" onclick="showMessage('Aquí supe lo importante que eres para mí ')">
+        </div>
+        </div>
+    <button id="open-letter-btn" onclick="toggleLetter()">
+        Abrir Nuestra Carta Secreta 
+    </button>
+
+    <div id="secret-letter" class="letter-box">
+        <h3>Mi Amor:</h3>
+        <p>Sabes me encanta que conozcas mis maneras, mis enojitos, mis nervios tontos, mis risas inesperadas y que aun con todo eso me digas que me amas. No sabes cuánto valoro eso.</p>
+        <p>Escribirte esto me hace recordar cada risa, cada abrazo, y cada mirada que hemos compartido. Eres el mejor regalo que la vida me pudo dar.</p>
+        <p>Desde el día que te conocí, supe que mi vida cambiaría para siempre. Gracias por ser mi apoyo, mi compañero de aventuras y la persona que siempre me hace sentir la más amada.</p>
+        <p>Eres mi lugar favorito, Te amo mucho, con todo mi corazon mi pequeño</p>
+        <p>Espero que esta página te guste mucho, pero sobre todo, espero que recuerdes lo inmensamente importante que eres para mí.</p>
+        <p style="text-align: right; margin-top: 30px;">Con todo mi corazón,</p>
+        <p style="text-align: right; font-weight: bold;">Mari tu niña nerd</p>
+        <button onclick="toggleLetter()" class="close-btn">Cerrar Carta</button>
+    </div>
+
+    <div id="message-box"></div>
+</div>
+
+<script>
+/* Acepta: 07-07, 7-7, 07/07, 7/7, 0707 */
+function checkDate(){
+    let v = document.getElementById("date").value.trim();
+
+    if(v==="07-07" || v==="7-7" || v==="07/07" || v==="7/7" || v==="0707"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("gallery").style.display="block";
+    } else {
+        alert("Fecha incorrecta mi amor ");
+    }
+}
+
+function showMessage(msg){
+    const box=document.getElementById("message-box");
+    box.innerText=msg;
+    box.style.display="block";
+    box.scrollIntoView({behavior:'smooth'});
+}
+
+/* Función para abrir y cerrar la carta secreta */
+function toggleLetter() {
+    const letter = document.getElementById("secret-letter");
+    const button = document.getElementById("open-letter-btn");
+    
+    // Ocultar la caja de mensaje al abrir la carta
+    document.getElementById("message-box").style.display="none";
+
+    if (letter.classList.contains("show")) {
+        // Si está visible, la ocultamos y cambiamos el texto del botón
+        letter.classList.remove("show");
+        button.innerText = "Abrir Nuestra Carta Secreta ";
+    } else {
+        // Si está oculta, la mostramos y cambiamos el texto del botón
+        letter.classList.add("show");
+        button.innerText = "Cerrar Carta";
+        
+        // Desplazamos la vista hasta la carta para que la vea
+        letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+}
+</script>
+
+</body>
+</html>
